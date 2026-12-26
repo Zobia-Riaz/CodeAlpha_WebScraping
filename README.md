@@ -1,3 +1,5 @@
+![Web Scraping Pipeline](docs/images/banner.png)
+
 # CodeAlpha Task 1: Web Scraping
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -7,6 +9,12 @@
 
 A Python pipeline that collects book data from [Books to Scrape](https://books.toscrape.com), a public
 practice website, and turns it into clean datasets, charts and a Word report.
+
+## How it works
+
+![Pipeline](docs/images/pipeline.png)
+
+**[See the scraped results and charts →](results/README.md)**
 
 ## Table of Contents
 
@@ -29,6 +37,7 @@ practice website, and turns it into clean datasets, charts and a Word report.
 - Data cleaning, custom datasets and charts
 - Automatic Word report
 - GitHub Actions workflow to run it online
+- Five charts and a results page
 
 ##  Task Requirements
 
@@ -50,6 +59,7 @@ CodeAlpha_WebScraping/
 │   ├── scraper.py                 # BeautifulSoup scraper
 │   ├── books_spider.py            # Scrapy spider
 │   └── analyze.py                 # Cleaning, datasets, charts, report
+├── results/                       # Created by the pipeline
 ├── tests/                         # Offline tests
 ├── requirements.txt
 └── run_all.py                     # Full pipeline in one command
@@ -103,7 +113,8 @@ Columns in `data/raw/books.csv`:
 | `data/best_value_books.csv` | In stock, 4+ stars, £20 or less |
 | `data/category_summary.csv` | Book count, average price and rating per category |
 | `data/books_with_price_band.csv` | Each book with a price band |
-| `charts/` | Price distribution, rating counts, largest categories |
+| `charts/` | Price distribution, ratings, largest categories, price by category and rating |
+| `README.md` | Findings and charts, shown on GitHub |
 | `Results_Report.docx` | Summary of findings |
 
 ##  Testing

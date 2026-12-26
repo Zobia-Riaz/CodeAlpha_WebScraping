@@ -32,6 +32,8 @@ def custom_datasets(df):
 
 
 def charts(df, summary, folder):
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
+                         "axes.titleweight": "bold", "axes.titlelocation": "left"})
     folder.mkdir(parents=True, exist_ok=True)
     paths = []
 
@@ -51,7 +53,33 @@ def charts(df, summary, folder):
                                           title="Largest categories", figsize=(7, 4))
     plt.ylabel("")
     save("top_categories.png")
+    big = summary[summary.books >= summary.books.quantile(.75)].nlargest(10, "avg_price_gbp").iloc[::-1]
+    big.plot.barh(x="category", y="avg_price_gbp", legend=False, color="#f47230",
+                  title="Highest average price (larger categories)", figsize=(7, 4))
+    plt.xlabel("GBP")
+    plt.ylabel("")
+    save("price_by_category.png")
+    fig, ax = plt.subplots(figsize=(7, 4))
+    stars = sorted(df.rating.unique())
+    ax.boxplot([df.price_gbp[df.rating == s] for s in stars])
+    ax.set_xticklabels(stars)
+    ax.set(title="Price by star rating", xlabel="Stars", ylabel="GBP")
+    save("price_by_rating.png")
     return paths
+
+
+def gallery(df, datasets, chart_paths, folder, source):
+    """Write results/README.md so GitHub shows the findings and charts."""
+    lines = ["# Scraped results", "", f"Source: {source} (a practice site; values are not real market data).",
+             f"Collected: {df.scraped_at.iloc[0]}" if "scraped_at" in df else "", "",
+             "| Measure | Value |", "|---|---|",
+             f"| Books | {len(df)} |", f"| Categories | {df.category.nunique()} |",
+             f"| Average price | £{df.price_gbp.mean():.2f} |",
+             f"| Median price | £{df.price_gbp.median():.2f} |",
+             f"| Average rating | {df.rating.mean():.2f} / 5 |",
+             f"| Rated 4+ and £20 or less, in stock | {len(datasets['best_value_books'])} |", ""]
+    lines += [f"![{p.stem.replace('_', ' ')}](charts/{p.name})\n" for p in chart_paths]
+    (folder / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def report(df, datasets, chart_paths, path, source):
@@ -102,6 +130,7 @@ def run(input_csv, outdir, source="https://books.toscrape.com"):
         frame.to_csv(out / "data" / f"{name}.csv", index=False)
     paths = charts(df, datasets["category_summary"], out / "charts")
     report(df, datasets, paths, out / "Results_Report.docx", source)
+    gallery(df, datasets, paths, out, source)
     print(f"Done: {len(df)} books. See the '{out}' folder.")
 
 

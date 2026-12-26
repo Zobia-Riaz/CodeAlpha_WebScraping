@@ -43,6 +43,8 @@ def test_datasets_and_report(site, tmp_path):
     best = pd.read_csv(tmp_path / "out/data/best_value_books.csv")
     assert list(best.title) == ["Test Book 1", "Test Book 3"]
     assert (tmp_path / "out/Results_Report.docx").exists()
+    assert (tmp_path / "out/README.md").exists()
+    assert len(list((tmp_path / "out/charts").glob("*.png"))) == 5
 
 
 def test_scrapy_spider(site, tmp_path):

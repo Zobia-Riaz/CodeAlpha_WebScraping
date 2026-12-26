@@ -16,5 +16,5 @@ Button names and free-plan limits change between versions, so follow the app if 
 4. Add a **Select** for the **next** link with a **Click** action that repeats the current template.
 5. Test, run, and download the CSV.
 
-## For your submission
-Save the exported file as `data/raw/books_nocode.csv` and add screenshots of your own run.
+## Saving the export
+Save the exported file as `data/raw/books_nocode.csv` to compare it with the Python output.
