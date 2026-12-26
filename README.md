@@ -1,4 +1,4 @@
-# 📚 CodeAlpha Task 1: Web Scraping
+# CodeAlpha Task 1: Web Scraping
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup-4-4B8BBE)
@@ -8,7 +8,7 @@
 A Python pipeline that collects book data from [Books to Scrape](https://books.toscrape.com), a public
 practice website, and turns it into clean datasets, charts and a Word report.
 
-## 📌 Table of Contents
+## Table of Contents
 
 - [Features](#-features)
 - [Task Requirements](#-task-requirements)
@@ -20,7 +20,7 @@ practice website, and turns it into clean datasets, charts and a Word report.
 - [Responsible Scraping](#-responsible-scraping)
 - [Author](#-author)
 
-## ✨ Features
+##  Features
 
 - Two scrapers: **BeautifulSoup** and **Scrapy**
 - Category and multi-page navigation
@@ -30,7 +30,7 @@ practice website, and turns it into clean datasets, charts and a Word report.
 - Automatic Word report
 - GitHub Actions workflow to run it online
 
-## ✅ Task Requirements
+##  Task Requirements
 
 | Requirement | Where |
 |---|---|
@@ -40,7 +40,7 @@ practice website, and turns it into clean datasets, charts and a Word report.
 | HTML structure and navigation | [HTML Navigation Guide](docs/HTML_Navigation_Guide.md) |
 | Custom datasets for analysis | `src/analyze.py` |
 
-## 🗂 Project Structure
+## Project Structure
 
 ```text
 CodeAlpha_WebScraping/
@@ -55,7 +55,7 @@ CodeAlpha_WebScraping/
 └── run_all.py                     # Full pipeline in one command
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 
 Run these from the project folder:
 
@@ -77,7 +77,7 @@ scrapy runspider src/books_spider.py -O data/raw/books_scrapy.csv
 **No installation:** upload the project to GitHub (including the `.github` folder), open **Actions**,
 select **Scrape books** and click **Run workflow**.
 
-## 📖 Data Dictionary
+##  Data Dictionary
 
 Columns in `data/raw/books.csv`:
 
@@ -93,7 +93,7 @@ Columns in `data/raw/books.csv`:
 | `url` | Link to the book page |
 | `scraped_at` | Collection time in UTC |
 
-## 📊 Outputs
+##  Outputs
 
 `run_all.py` creates these in `results/`:
 
@@ -106,7 +106,7 @@ Columns in `data/raw/books.csv`:
 | `charts/` | Price distribution, rating counts, largest categories |
 | `Results_Report.docx` | Summary of findings |
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 python -m pytest -q
@@ -115,12 +115,12 @@ python -m pytest -q
 The tests use a small local stand-in site with invented books, so they need no internet connection.
 They cover price parsing, navigation, pagination, detail pages, the report and the Scrapy spider.
 
-## 🤝 Responsible Scraping
+##  Responsible Scraping
 
 The scrapers follow `robots.txt`, identify themselves, pause between requests and collect no personal
 data. The site's prices and ratings are sample values, not real market data.
 
-## 👩‍💻 Author
+##  Author
 
 **Zobia Riaz**, CodeAlpha Data Analytics Intern
 GitHub: [@Zobia-Riaz](https://github.com/Zobia-Riaz)
